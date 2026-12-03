@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روج - ROJ 🔥</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:linear-gradient(180deg,#7c3aed,#ec4899,#f59e0b);background-attachment:fixed;color:#1d1d1f;padding-bottom:90px;min-height:100vh}
+.top{background:linear-gradient(90deg,#000,#7c3aed,#ec4899);color:#fff;padding:18px 20px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:24px;background:linear-gradient(90deg,#fde047,#f472b6,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top span{background:#fff;color:#7c3aed;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:800}
+.card{background:#fff;margin:15px;border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(0,0,0,.15);border:2px solid #fde68a}
+.card.purple{border-color:#c4b5fd;background:#f5f3ff}.card.pink{border-color:#fbcfe8;background:#fdf2f8}.card.yellow{border-color:#fde68a;background:#fffbeb}.card.green2{border-color:#bbf7d0;background:#f0fdf4}.card.blue{border-color:#bfdbfe;background:#eff6ff}
+input{width:100%;padding:13px;margin:8px 0;border:2px solid #e9d5ff;border-radius:14px;font-size:15px;background:#faf5ff}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+button.green{background:linear-gradient(90deg,#16a34a,#22c55e)}button.dark{background:#111}button.red{background:linear-gradient(90deg,#e11d48,#f43f5e)}button.gray{background:#e5e5ea;color:#000}button.tele{background:linear-gradient(90deg,#0284c7,#38bdf8)}button.gold{background:linear-gradient(90deg,#f59e0b,#facc15);color:#000}
+.hidden{display:none}.small{font-size:13px;color:#666;text-align:center;margin-top:8px}
+#flash{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+#flash.show{display:flex}.flash-box{background:linear-gradient(180deg,#fff7ed,#fef08a);border:3px solid #f59e0b;border-radius:26px;padding:25px;width:100%;max-width:380px;text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;border-top:2px solid #e9d5ff}
+.nav div{text-align:center;font-size:12px;cursor:pointer;color:#666}
+.bal-box{background:linear-gradient(135deg,#111,#7c3aed,#ec4899,#f59e0b)!important;color:#fff!important;border:0!important}
+.task-img{width:75px;height:75px;border-radius:16px;object-fit:cover;border:3px solid #fde68a}
+</style>
+</head>
+<body>
+<div class="top"><b>روج - ROJ 🔥</b><span id="topBal">رصيد: 0 ج 💰</span></div>
+<div id="flash"><div class="flash-box"><div style="font-size:60px" id="flashEmoji">🎉💰</div><h2 id="flashTitle" style="color:#b45309">مبروك! جالك 100 جنيه</h2><p id="flashText" style="line-height:1.8;font-size:16px"></p><button class="tele" onclick="goTeleFromFlash()">✈️ تواصل معايا - @ROJ_z</button><button class="gray" onclick="closeFlash()">فهمت، أكمل للموقع</button></div></div>
+<div id="page-auth">
+<div class="card purple"><h2 style="color:#7c3aed">دخول المسوقين 🔥💜</h2><p class="small">مفيش تسجيل من هنا - الأدمن هو اللي بيعملك الحساب</p><input id="lPhone" placeholder="📱 رقم موبايلك من غير الصفر - 1012345678"><input id="lPass" type="password" placeholder="🔒 كلمة السر اللي الأدمن ادهالك"><button onclick="login()">دخول 🚀</button><p class="small">لسه معندكش حساب؟</p><button class="tele" onclick="goTele()">✈️ كلم الأدمن على تليجرام عشان يعملك حساب</button><button class="gray" onclick="showAdminLogin()">دخول الأدمن 👑</button></div>
+<div class="card" id="adminBox" style="display:none"><h3>دخول الأدمن - انت بس 👑</h3><input id="aUser" placeholder="اسم المستخدم"><input id="aPass" type="password" placeholder="كلمة السر"><button class="dark" onclick="adminLogin()">دخول لوحة التحكم</button></div>
+</div>
+<div id="page-home" class="hidden">
+<div class="card bal-box" style="text-align:center"><h2 id="helloUser">أهلا بيك</h2><p id="helloId" style="color:#fde68a"></p><h1 id="myBal" style="font-size:48px">0 ج</h1><p style="font-size:13px">منهم 100 ج هدية ترحيب 🎁</p><button class="green" onclick="requestWithdraw()">💰 طلب سحب على الكاش</button></div>
+<div class="card pink"><h3 style="color:#db2777">مهامك - 5 مهام 🔥💰</h3><div id="tasksList"></div></div>
+</div>
+<div id="page-mytasks" class="hidden"><div class="card yellow"><h3>مهامي 📋</h3><div id="myTasksList"></div></div><div class="card green2"><h3>طلبات السحب 💸</h3><div id="myWithdrawList"></div></div><div class="card purple"><h3>رسايل الأدمن ليك 💌</h3><div id="myNotiList"></div></div></div>
+<div id="page-admin" class="hidden">
+<div class="card" style="border:3px solid #16a34a;background:#f0fdf4"><h3 style="color:#16a34a">👑 اعمل حساب لمسوق جديد - انت بس</h3><input id="newUName" placeholder="اسم المسوق"><input id="newUPhone" placeholder="رقمه من غير الصفر - 1012345678"><input id="newUPass" placeholder="كلمة السر اللي هتديهاله"><button class="green" onclick="createUser()">+ اعمل الحساب + 100 ج هدية ترحيب 🎁</button></div>
+<div class="card blue"><h3 style="color:#2563eb">➕ اضافة مهمة</h3><input id="newTaskName" placeholder="اسم مهمة"><input id="newTaskPrice" type="number" placeholder="العمولة"><input id="newTaskImg" placeholder="🖼️ لينك صورة المهمة"><button onclick="addTask()">+ اضافة مهمة</button></div>
+<div class="card yellow"><h3>طلبات المهام 📩</h3><div id="adminList"></div></div>
+<div class="card green2"><h3>طلبات السحب 💸</h3><div id="adminWithdraw"></div></div>
+<div class="card purple"><h3>كل المسوقين 👥 - اضافة مكافأة</h3><div id="usersList"></div></div>
+<button class="red" onclick="logout()">خروج 🚪</button>
+</div>
+<div class="nav" id="bottomNav" style="display:none"><div onclick="goPage('home')">🏠<br>الرئيسية</div><div onclick="goPage('mytasks')">📋<br>مهامي</div><div onclick="goTele()">✈️<br>الأدمن</div><div onclick="logout()">🚪<br>خروج</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD5gZ5Ssvb2A1y1VcbnzivSbZpbd926r_s",
+  authDomain: "rojj-69e6a.firebaseapp.com",
+  databaseURL: "https://rojj-69e6a-default-rtdb.firebaseio.com",
+  projectId: "rojj-69e6a",
+  storageBucket: "rojj-69e6a.firebasestorage.app",
+  messagingSenderId: "438267429358",
+  appId: "1:438267429358:web:c8d39982126593df968eff",
+  measurementId: "G-JXLPG6F8G3"
+};
+firebase.initializeApp(firebaseConfig);
+let db = firebase.database();
+
+let TELE="https://t.me/ROJ_z";
+let ADMIN_USER="zxzxzx"; let ADMIN_PASS="zxzxzxc";
+let colors=["purple","pink","yellow","green2","blue"];
+let defaultTasks=[
+{id:1,name:"مهمة 1: سماعة ميزاتي أف2 برو 🎧",desc:"شير + ستوري",price:50,img:"https://cdn.store.link/products/alfastore45707/u7te3--image.png?versionId=fFyHxkXGiRPW0xqL0AWuYdF4U5ewz2Oq"},
+{id:2,name:"مهمة 2: ساعة كوبا 1 برو ⌚",desc:"لايك + كومنت",price:50,img:"https://jannatigadget.com/wp-content/uploads/2024/08/Smart-watch-1.jpg"},
+{id:3,name:"مهمة 3: حذاء ريبوك برتقالي جلد 👟",desc:"فيديو 15 ثانية",price:50,img:"https://deeryshoes.com/21904-thickbox_default/orange-leather-sneakers-z1681znacc01.jpg"},
+{id:4,name:"مهمة 4: باور بانك جويروم 10000 🔋",desc:"دعوة 3 صحاب",price:50,img:"https://www.xinzhixinpower.com/Uploads/67d573fdbf734.jpg"},
+{id:5,name:"مهمة 5: شنطة ظهر كلاسيكية مرنة 🎒",desc:"تقييم + سكرين",price:50,img:"https://i5.walmartimages.com/asr/2e2b6568-a63b-438f-8eff-e3965ab364de.ba003836516eb106be6e86fafab1dc1c.jpeg"},
+];
+let tasks=[...defaultTasks];
+let users=[];
+let subs=[];
+let draws=[];
+let notis=[];
+let me=null;
+function save(){
+  db.ref('roj/tasks').set(tasks);
+  db.ref('roj/users').set(users);
+  db.ref('roj/subs').set(subs);
+  db.ref('roj/draws').set(draws);
+  db.ref('roj/notis').set(notis);
+  if(me) localStorage.setItem('roj_me_phone', me.phone);
+  else localStorage.removeItem('roj_me_phone');
+}
+function cleanPhone(p){p=p.trim().replace(/\s/g,''); if(p.startsWith('0')) p=p.slice(1); if(p.startsWith('+20')) p=p.slice(3); if(p.startsWith('20')&&p.length===12) p=p.slice(2); return p;}
+function goTele(){window.open(TELE,'_blank');}
+function showFlash(title,text,emoji){document.getElementById('flashEmoji').innerText=emoji||'🎉💰';document.getElementById('flashTitle').innerText=title;document.getElementById('flashText').innerHTML=text;document.getElementById('flash').classList.add('show');}
+function closeFlash(){document.getElementById('flash').classList.remove('show');}
+function goTeleFromFlash(){window.open(TELE,'_blank'); closeFlash();}
+function login(){
+ let p=cleanPhone(document.getElementById('lPhone').value), pw=document.getElementById('lPass').value.trim();
+ let u=users.find(x=>x.phone===p && x.pass===pw);
+ if(!u) return alert('الرقم أو كلمة السر غلط! كلم الأدمن على تليجرام @ROJ_z');
+ me=u; save(); startApp();
+ let myNoti = notis.find(n=>n.user===me.phone && !n.seen);
+ if(myNoti){ myNoti.seen=true; save(); showFlash('جالك مكافأة من الأدمن 🎁','الأدمن بعتلك <b>'+myNoti.amount+' جنيه</b><br><br>💌 رسالته ليك:<br>"'+myNoti.msg+'"<br><br>اتضافت في رصيدك دلوقتي 🔥','💌🎁'); return; }
+ let isFirst=!u.seenWelcome;
+ if(isFirst){u.seenWelcome=true; save(); showFlash('مبروك! جالك 100 جنيه 🎉','هدية ترحيب من موقع روج عشان انت مستخدم جديد 🔥<br><br>الـ 100 جنيه اتضافت في رصيدك دلوقتي.<br>كلم الأدمن على تليجرام عشان يضيفلك الـ 5 مهام.','🎉💰'); return; }
+ showFlash('رسالة من الأدمن','أهلا بيك في روج 🔥<br><br>كلم الأدمن على تليجرام عشان يضيفلك الـ 5 مهام وتبدأ شغل.','📩');
+}
+function showAdminLogin(){document.getElementById('adminBox').style.display='block';}
+function adminLogin(){let u=document.getElementById('aUser').value, p=document.getElementById('aPass').value; if(u===ADMIN_USER&&p===ADMIN_PASS){document.getElementById('page-auth').classList.add('hidden');document.getElementById('page-admin').classList.remove('hidden');renderAdmin();}else alert('غلط');}
+function createUser(){let n=document.getElementById('newUName').value.trim(), p=cleanPhone(document.getElementById('newUPhone').value), pw=document.getElementById('newUPass').value.trim(); if(!n||!p||!pw) return alert('اكتب الاسم والرقم وكلمة السر'); if(p.length!==10) return alert('الرقم لازم 10 أرقام من غير الصفر'); if(users.find(u=>u.phone===p)) return alert('الرقم ده معمول قبل كده'); users.push({name:n,phone:p,pass:pw,bal:100,seenWelcome:false,hasTasks:false}); save(); renderAdmin(); alert('تم! عملت حساب لـ '+n+'\nالرقم: '+p+'\nكلمة السر: '+pw+'\nرصيده: 100 ج هدية 🎁 - وهو هيلاقيه من موبايله دلوقتي ✅'); document.getElementById('newUName').value=''; document.getElementById('newUPhone').value=''; document.getElementById('newUPass').value='';}
+function toggleUserTasks(phone){
+ let u=users.find(x=>x.phone===phone); u.hasTasks=!u.hasTasks;
+ if(me&&me.phone===phone) me.hasTasks=u.hasTasks;
+ save(); renderAdmin(); alert(u.hasTasks ? 'تم ✅ ضفت الـ 5 مهام لـ '+u.name : 'تم حذف المهام من '+u.name);
+}
+function addMoney(phone){
+ let amt=parseInt(prompt('هتبعتله كام جنيه مكافأة / مساهمة منك؟'));
+ if(!amt) return;
+ let msg=prompt('اكتب رسالة هتوصله مع الفلوس') || 'مكافأة من الأدمن';
+ let u=users.find(x=>x.phone===phone); u.bal+=amt;
+ if(me&&me.phone===phone) me.bal+=amt;
+ notis.push({user:phone,amount:amt,msg:msg,seen:false,date:new Date().toLocaleString('ar-EG')});
+ save(); renderAdmin(); alert('تم! بعت '+amt+' ج لـ '+u.name);
+}
+function startApp(){document.getElementById('page-auth').classList.add('hidden');document.getElementById('page-home').classList.remove('hidden');document.getElementById('bottomNav').style.display='flex';renderHome();}
+function goPage(p){['home','mytasks','admin'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(p==='home')renderHome();if(p==='mytasks')renderMy();}
+function renderHome(){
+ document.getElementById('helloUser').innerText='أهلا بيك يا '+me.name+' 🔥';
+ document.getElementById('helloId').innerText='ID بتاعك: '+me.phone;
+ document.getElementById('myBal').innerText=me.bal+' ج 💰';
+ document.getElementById('topBal').innerText='رصيد: '+me.bal+' ج 💰';
+ if(!me.hasTasks){ document.getElementById('tasksList').innerHTML='<div class="card" style="text-align:center">⏳ لسه مفيش مهام ليك دلوقتي<br><br>الأدمن لسه مضافش لك الـ 5 مهام<br>كلمه على تليجرام @ROJ_z</div>'; return; }
+ let h='';tasks.forEach((t,i)=>{let c=colors[i%colors.length];h+=`<div class="card ${c}" style="display:flex;gap:12px;align-items:center;margin:10px 0"><img class="task-img" src="${t.img}" onerror="this.src='https://picsum.photos/200'"><div style="flex:1"><h3>${t.name}</h3><p>${t.desc}</p><b style="color:#7c3aed">${t.price} جنيه 💰</b></div><button class="green" style="width:auto" onclick="doTask(${t.id})">ابدأ 🚀</button></div>`;});document.getElementById('tasksList').innerHTML=h;
+}
+function doTask(id){let t=tasks.find(x=>x.id===id); subs.push({user:me.phone,name:me.name,task:t.name,price:t.price,img:t.img,status:'بانتظار المراجعة',date:new Date().toLocaleString('ar-EG')});save();alert('تم! ابعت السكرين للأدمن على تليجرام');goPage('mytasks');}
+function renderMy(){let my=subs.filter(s=>s.user===me.phone);document.getElementById('myTasksList').innerHTML=my.length?my.map(s=>`<div class="card"><div style="display:flex;gap:10px;align-items:center"><img class="task-img" src="${s.img||'https://picsum.photos/200'}"><div><h3>${s.task}</h3><p>${s.price} ج - ${s.status}</p></div></div></div>`).join(''):'<p>لسه معملتش مهام</p>';let dr=draws.filter(d=>d.user===me.phone);document.getElementById('myWithdrawList').innerHTML=dr.length?dr.map(d=>`<div class="card"><b>${d.amount} ج - ${d.status}</b><p>${d.name} - كاش: ${d.cash}</p></div>`).join(''):'<p>مفيش سحب</p>';let nt=notis.filter(n=>n.user===me.phone);document.getElementById('myNotiList').innerHTML=nt.length?nt.map(n=>`<div class="card"><b>🎁 +${n.amount} ج من الأدمن</b><p>💌 "${n.msg}"</p><p class="small">${n.date}</p></div>`).join(''):'<p>مفيش رسايل</p>';}
+function requestWithdraw(){
+ let wName=prompt('اكتب الاسم:'); if(!wName) return;
+ let amt=parseInt(prompt('هتسحب كام؟ رصيدك: '+me.bal)); if(!amt||amt>me.bal) return alert('رصيدك مش كفاية');
+ let cash=prompt('رقم الكاش اللي هتسحب عليه:'); if(!cash) return;
+ draws.push({user:me.phone,name:wName,amount:amt,cash:cash,status:'بانتظار التحويل',date:new Date().toLocaleString('ar-EG')});
+ me.bal-=amt;let u=users.find(x=>x.phone===me.phone);if(u)u.bal=me.bal;save();renderHome();alert('طلب السحب وصل للأدمن ✅ الفلوس اتخصمت من رصيدك');
+}
+function renderAdmin(){
+ document.getElementById('adminList').innerHTML=subs.length?subs.map((s,i)=>`<div class="card"><div style="display:flex;gap:10px;align-items:center"><img class="task-img" src="${s.img||'https://picsum.photos/200'}"><div><b>${s.name} - ID: ${s.user}</b><p>${s.task} - ${s.price} ج - ${s.status}</p></div></div><button class="green" onclick="approve(${i})">قبول + ${s.price} ج</button><button class="red" onclick="reject(${i})">رفض</button></div>`).join(''):'<p>مفيش</p>';
+ document.getElementById('adminWithdraw').innerHTML=draws.length?draws.map((d,i)=>`<div class="card"><b>${d.name} - ID: ${d.user}</b><p>${d.amount} ج على ${d.cash} - ${d.status}</p><button class="green" onclick="approveDraw(${i})">تم التحويل ✅</button></div>`).join(''):'<p>مفيش</p>';
+ document.getElementById('usersList').innerHTML=users.map(u=>`<div class="card"><b>${u.name}</b><p>ID: ${u.phone} - كلمة السر: ${u.pass} - رصيد: ${u.bal} ج - مهام: ${u.hasTasks?'مضافة ✅':'مش مضافة ⏳'}</p><button class="green" onclick="toggleUserTasks('${u.phone}')">${u.hasTasks?'❌ حذف المهام':'➕ إضافة الـ 5 مهام +'}</button><button class="gold" onclick="addMoney('${u.phone}')">🎁 + ابعتله مكافأة / مساهمة منك</button></div>`).join('')||'<p>لسه معملتش حد</p>';
+}
+function approve(i){let s=subs[i];if(s.status==='مقبول')return;s.status='مقبول';let u=users.find(x=>x.phone===s.user);if(u)u.bal+=s.price;if(me&&me.phone===s.user)me.bal+=s.price;save();renderAdmin();}
+function reject(i){subs[i].status='مرفوض';save();renderAdmin();}
+function approveDraw(i){draws[i].status='تم التحويل ✅';save();renderAdmin();}
+function addTask(){
+ let n=document.getElementById('newTaskName').value,p=parseInt(document.getElementById('newTaskPrice').value),img=document.getElementById('newTaskImg').value.trim();
+ if(!n||!p)return alert('اكتب الاسم والعمولة');
+ if(!img) img='https://picsum.photos/200';
+ tasks.push({id:Date.now(),name:n,desc:'مهمة جديدة',price:p,img:img});save();renderAdmin();
+ document.getElementById('newTaskName').value='';document.getElementById('newTaskPrice').value='';document.getElementById('newTaskImg').value='';
+ alert('تم إضافة المهمة بالصورة ✅');
+}
+function logout(){me=null;save();location.reload();}
+db.ref('roj').on('value', (snap)=>{
+  let data = snap.val() || {};
+  tasks = data.tasks && data.tasks.length ? data.tasks : defaultTasks;
+  users = data.users || [];
+  subs = data.subs || [];
+  draws = data.draws || [];
+  notis = data.notis || [];
+  let savedPhone = localStorage.getItem('roj_me_phone');
+  if(savedPhone && !me){
+    let u = users.find(x=>x.phone===savedPhone);
+    if(u){ me=u; startApp(); }
+  }
+  if(me){
+    let fresh = users.find(x=>x.phone===me.phone);
+    if(fresh){ me=fresh; renderHome(); }
+  }
+});
+</script>
+</body>
+</html>
